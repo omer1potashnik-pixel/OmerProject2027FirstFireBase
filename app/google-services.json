@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "251485011449",
+    "project_id": "omerproject2027",
+    "storage_bucket": "omerproject2027.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251485011449:android:4ebb749b85a47d2bc4d128",
+        "android_client_info": {
+          "package_name": "com.katza.omerproject2027firstfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbFxx5wv6OzMf7Cx-fzdWDVRbZ6GtWRg0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
