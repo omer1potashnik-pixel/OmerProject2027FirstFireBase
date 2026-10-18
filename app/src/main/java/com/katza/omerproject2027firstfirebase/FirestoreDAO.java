@@ -2,6 +2,9 @@ package com.katza.omerproject2027firstfirebase;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
@@ -67,6 +70,56 @@ public class FirestoreDAO {
                     students.add(student);
                 }
                 iFirestoreCallback.onDataReceived(students);
+            }
+        });
+    }
+
+    public void readWHEREDocuments(IFirestoreCallback iFirestoreCallback) {
+        CollectionReference colRef = FirebaseFirestore.getInstance()
+                .collection(COLLECTION_NAME);
+
+        colRef.whereGreaterThan("grade", 55).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+            @Override
+            public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+                ArrayList<Student> students = new ArrayList<>();
+                for (DocumentSnapshot docSS : queryDocumentSnapshots.getDocuments()) {
+                    Student student = docSS.toObject(Student.class);
+                    students.add(student);
+                }
+                iFirestoreCallback.onDataReceived(students);
+            }
+        });
+    }
+
+    // חלק 7: עדכון ציון בלבד לפי מזהה המסמך
+    public void updateDocument(String documentID, int newGrade) {
+        DocumentReference docRef = FirebaseFirestore.getInstance()
+                .collection(COLLECTION_NAME)
+                .document(documentID);
+
+        docRef.update("grade", newGrade).addOnSuccessListener(new OnSuccessListener<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                Log.d("DAO_FIREBASE", "SUCCESSFUL UPDATE!");
+            }
+        });
+    }
+
+    // חלק 8: מחיקת מסמך לפי מזהה המסמך
+    public void deleteDocument(String documentID) {
+        DocumentReference docRef = FirebaseFirestore.getInstance()
+                .collection(COLLECTION_NAME)
+                .document(documentID);
+
+        docRef.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                Log.d("DAO_FIREBASE", "SUCCESSFUL DELETE!");
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception e) {
+                Log.d("DAO_FIREBASE", e.getMessage());
             }
         });
     }

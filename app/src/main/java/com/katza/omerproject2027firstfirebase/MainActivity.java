@@ -52,12 +52,11 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // שינוי כאן: כפתור ההצגה יפעיל את readAllDocuments ויציג את כולם בלי צורך להזין תעודת זהות
         btnSelect.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 tvContent.setText(""); // מנקה את המסך לפני ההצגה
-                fsDAO.readAllDocuments(new IFirestoreCallback() {
+                fsDAO.readWHEREDocuments(new IFirestoreCallback() {
                     @Override
                     public void onDataReceived(ArrayList<Student> students) {
                         for (int i = 0; i < students.size(); i++) {
@@ -65,6 +64,25 @@ public class MainActivity extends AppCompatActivity {
                         }
                     }
                 });
+            }
+        });
+
+        btnUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                fsDAO.updateDocument(
+                        etId.getText().toString(),
+                        Integer.parseInt(etGrade.getText().toString())
+                );
+            }
+        });
+
+        btnDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                fsDAO.deleteDocument(
+                        etId.getText().toString()
+                );
             }
         });
     }
