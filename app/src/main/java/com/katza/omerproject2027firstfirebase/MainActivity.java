@@ -18,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
     private EditText etName, etId, etGrade;
     private Button btnInsert, btnSelect, btnUpdate, btnDelete;
     private TextView tvContent;
+    private FirestoreDAO fsDAO; // הוגדר כמשתנה מחלקה כדי שיהיה נגיש ב-onStart ו-onStop
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         btnDelete = findViewById(R.id.btnDelete);
         tvContent = findViewById(R.id.tvcontent);
 
-        FirestoreDAO fsDAO = new FirestoreDAO();
+        fsDAO = new FirestoreDAO();
 
         btnInsert.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -85,5 +86,17 @@ public class MainActivity extends AppCompatActivity {
                 );
             }
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        fsDAO.listenToAllDocumentsChange(); // הפעלת המאזין בעת עליית המסך
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        fsDAO.stopListening(); // כיבוי המאזין בעת יציאה ממהמסך למניעת זליגת זיכרון
     }
 }

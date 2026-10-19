@@ -3,13 +3,18 @@ package com.katza.omerproject2027firstfirebase;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.EventListener;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
@@ -18,7 +23,9 @@ import java.util.Map;
 
 public class FirestoreDAO {
     private static final String COLLECTION_NAME = "students";
+    private ListenerRegistration listenerRegistration; // שדה לשמירת המאזין בזמן אמת
 
+    // חלק א': הכנסת נתונים
     public void createDocument(String name, String id, int grade) {
         Map<String, Object> studentRecord = new HashMap<>();
         studentRecord.put("fullName", name);
@@ -37,6 +44,7 @@ public class FirestoreDAO {
         });
     }
 
+    // חלק א': שליפת מסמך לפי מזהה
     public void readDocumentById(String docID, IFirestoreCallback iFirestoreCallback) {
         DocumentReference docRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME)
@@ -57,6 +65,7 @@ public class FirestoreDAO {
         });
     }
 
+    // חלק א': שליפת כל המסמכים
     public void readAllDocuments(IFirestoreCallback iFirestoreCallback) {
         CollectionReference colRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME);
@@ -74,11 +83,12 @@ public class FirestoreDAO {
         });
     }
 
+    // חלק ב': שליפה מותנית (WHERE)
     public void readWHEREDocuments(IFirestoreCallback iFirestoreCallback) {
         CollectionReference colRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME);
 
-        colRef.whereGreaterThan("grade", 55).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+        colRef.whereGreaterThan("grade", 45).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 ArrayList<Student> students = new ArrayList<>();
@@ -91,7 +101,7 @@ public class FirestoreDAO {
         });
     }
 
-    // חלק 7: עדכון ציון בלבד לפי מזהה המסמך
+    // חלק ב': עדכון נתונים
     public void updateDocument(String documentID, int newGrade) {
         DocumentReference docRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME)
@@ -105,7 +115,7 @@ public class FirestoreDAO {
         });
     }
 
-    // חלק 8: מחיקת מסמך לפי מזהה המסמך
+    // חלק ב': מחיקת נתונים
     public void deleteDocument(String documentID) {
         DocumentReference docRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME)
@@ -122,5 +132,50 @@ public class FirestoreDAO {
                 Log.d("DAO_FIREBASE", e.getMessage());
             }
         });
+    }
+
+    // חלק ב' / חלק 9: האזנה למסמך יחיד בזמן אמת
+    public void listenToADocumentChange(String docID) {
+        DocumentReference docRef = FirebaseFirestore.getInstance()
+                .collection(COLLECTION_NAME)
+                .document(docID);
+
+        docRef.addSnapshotListener(new EventListener<DocumentSnapshot>() {
+            @Override
+            public void onEvent(@Nullable DocumentSnapshot value, @Nullable FirebaseFirestoreException error) {
+                if (value != null && value.exists()) {
+                    Student student = value.toObject(Student.class);
+                    Log.d("CHANGED_DAO", student.toString());
+                }
+            }
+        });
+    }
+
+    // חלק ב' / חלק 9: האזנה לכל המסמכים בזמן אמת
+    public void listenToAllDocumentsChange() {
+        CollectionReference colRef = FirebaseFirestore.getInstance()
+                .collection(COLLECTION_NAME);
+
+        listenerRegistration = colRef.addSnapshotListener(new EventListener<QuerySnapshot>() {
+            @Override
+            public void onEvent(@Nullable QuerySnapshot value, @Nullable FirebaseFirestoreException error) {
+                if (error != null || value == null) {
+                    return;
+                }
+
+                for (DocumentChange docC : value.getDocumentChanges()) {
+                    Student student = docC.getDocument().toObject(Student.class);
+                    Log.d("DAO_MULTIPLE_CHANGES", docC.getType() + ": " + student.toString());
+                }
+            }
+        });
+    }
+
+    // חלק ב' / חלק 9: כיבוי המאזין
+    public void stopListening() {
+        if (listenerRegistration != null) {
+            listenerRegistration.remove();
+            listenerRegistration = null;
+        }
     }
 }
