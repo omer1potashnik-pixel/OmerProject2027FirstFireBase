@@ -16,7 +16,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="40sp"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- תצוגת התמונה שצולמה -->
+            <ImageView
+                android:id="@+id/ivPhoto"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginBottom="10dp"
+                android:background="#E0E0E0"
+                android:contentDescription="תמונת תלמיד" />
 
             <TextView
                 android:id="@+id/tvcontent"
@@ -56,6 +66,7 @@
             android:gravity="center"
             android:hint="ציון סופי" />
 
+        <!-- שורה ראשונה של כפתורים (פעולות בסיסיות) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -65,28 +76,48 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="הוסף תלמיד" />
+                android:text="הוסף" />
 
             <Button
                 android:id="@+id/btnSelect"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="הצג תלמידים" />
+                android:text="הצג" />
 
             <Button
                 android:id="@+id/btnUpdate"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="עדכן תלמיד" />
+                android:text="עדכן" />
 
             <Button
                 android:id="@+id/btnDelete"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="מחק תלמיד" />
+                android:text="מחק" />
+        </LinearLayout>
+
+        <!-- שורה שנייה של כפתורים (צילום ושמירת תמונה) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/btnCapture"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="צלם תמונה" />
+
+            <Button
+                android:id="@+id/btnSaveImage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="שמור תמונה" />
         </LinearLayout>
     </LinearLayout>
 
