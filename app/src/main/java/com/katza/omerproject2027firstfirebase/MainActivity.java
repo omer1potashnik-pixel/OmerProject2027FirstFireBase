@@ -108,63 +108,63 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-                if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
-                    startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
-                }
+                startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
             }
         });
 
-        // כפתור 2: שמירת התמונה שצולמה ל-Firebase
+        // כפתור 2: שמירת התמונה שצולמה ל-Firebase דרך ImageUtils
         btnSaveImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (capturedBitmap == null) {
-                    Log.d("DAO_FIREBASE", "No image captured yet!");
+                // בדיקה האם יש תמונה ב-ImageView או ב-capturedBitmap
+                Bitmap bitmapToSave = capturedBitmap;
+                if (bitmapToSave == null && ivPhoto.getDrawable() != null) {
+                    bitmapToSave = ImageUtils.convertImageViewToBitmap(ivPhoto);
+                }
+
+                if (bitmapToSave == null) {
+                    Log.d("DAO_FIREBASE", "No image to save!");
                     return;
                 }
 
-                String imageName = etId.getText().toString(); // שימוש ב-ID כשם המסמך
-                String imageType = "jpeg";
-                // המרת ה-Bitmap למחרוזת Base64 בעזרת ImageUtils
-                String imageData = ImageUtils.convertBitmapToString(capturedBitmap);
+                // המרת ה-Bitmap למחרוזת Base64 עם כיווץ אוטומטי מובנה
+                String base64Image = ImageUtils.convertBitmapToString(bitmapToSave);
 
-                imageDAO.saveToFirestore(imageName, imageType, imageData, new IFirestoreImageCallback<Void>() {
+                if (base64Image == null) {
+                    Log.d("DAO_FIREBASE", "Failed to compress/convert image!");
+                    return;
+                }
+
+                String docName = etId.getText().toString();
+                if (docName.isEmpty()) {
+                    docName = "default_student_image";
+                }
+
+                // שמירה ב-Firestore דרך ה-ImageDAO
+                imageDAO.saveToFirestore(docName, "student_photo", base64Image, new IFirestoreImageCallback<Void>() {
                     @Override
                     public void onComplete(Void result) {
-                        Log.d("DAO_FIREBASE", "IMAGE SAVED SUCCESSFULLY!");
+                        Log.d("DAO_FIREBASE", "Image saved successfully!");
                     }
 
                     @Override
                     public void onFailure(Exception e) {
-                        Log.d("DAO_FIREBASE", "FAILED TO SAVE IMAGE: " + e.getMessage());
+                        Log.d("DAO_FIREBASE", "Failed to save image: " + e.getMessage());
                     }
                 });
             }
         });
     }
 
-    // קבלת התמונה שצולמה והצגתה במסך
+    // קליטת התמונה שחזרה מהמצלמה והצגתה במסך
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK && data != null) {
-            Bundle extras = data.getExtras();
-            capturedBitmap = (Bitmap) extras.get("data");
-            if (ivPhoto != null && capturedBitmap != null) {
-                ivPhoto.setImageBitmap(capturedBitmap); // הצגת התמונה ב-ImageView
+        if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
+            if (data != null && data.getExtras() != null) {
+                capturedBitmap = (Bitmap) data.getExtras().get("data");
+                ivPhoto.setImageBitmap(capturedBitmap);
             }
         }
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        fsDAO.listenToAllDocumentsChange();
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        fsDAO.stopListening();
     }
 }

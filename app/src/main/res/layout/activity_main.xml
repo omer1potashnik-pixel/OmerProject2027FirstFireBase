@@ -1,124 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/bottomlayout"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="40sp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <!-- תצוגת התמונה שצולמה -->
-            <ImageView
-                android:id="@+id/ivPhoto"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_marginBottom="10dp"
-                android:background="#E0E0E0"
-                android:contentDescription="תמונת תלמיד" />
-
-            <TextView
-                android:id="@+id/tvcontent"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textDirection="rtl"
-                android:textSize="20sp" />
-        </LinearLayout>
-    </ScrollView>
-
-    <LinearLayout
-        android:id="@+id/bottomlayout"
-        android:layout_width="match_parent"
+    <!-- תיבת טקסט לשם מלא -->
+    <EditText
+        android:id="@+id/fullname"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:hint="שם מלא"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <EditText
-            android:id="@+id/tz"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:hint="תעודת זהות" />
+    <!-- תיבת טקסט לתעודת זהות -->
+    <EditText
+        android:id="@+id/tz"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="תעודת זהות"
+        app:layout_constraintTop_toBottomOf="@id/fullname"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
 
-        <EditText
-            android:id="@+id/fullname"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:hint="שם מלא" />
+    <!-- תיבת טקסט לציון -->
+    <EditText
+        android:id="@+id/grade"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="ציון"
+        android:inputType="number"
+        app:layout_constraintTop_toBottomOf="@id/tz"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
 
-        <EditText
-            android:id="@+id/grade"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:hint="ציון סופי" />
+    <!-- כפתורים לפעולות ה-Firestore -->
+    <Button
+        android:id="@+id/btnInsert"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="הכנס"
+        app:layout_constraintTop_toBottomOf="@id/grade"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="12dp"/>
 
-        <!-- שורה ראשונה של כפתורים (פעולות בסיסיות) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+    <Button
+        android:id="@+id/btnSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="הצג"
+        app:layout_constraintTop_toBottomOf="@id/grade"
+        app:layout_constraintStart_toEndOf="@id/btnInsert"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"/>
 
-            <Button
-                android:id="@+id/btnInsert"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="הוסף" />
+    <Button
+        android:id="@+id/btnUpdate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="עדכן"
+        app:layout_constraintTop_toBottomOf="@id/grade"
+        app:layout_constraintStart_toEndOf="@id/btnSelect"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"/>
 
-            <Button
-                android:id="@+id/btnSelect"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="הצג" />
+    <Button
+        android:id="@+id/btnDelete"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="מחק"
+        app:layout_constraintTop_toBottomOf="@id/grade"
+        app:layout_constraintStart_toEndOf="@id/btnUpdate"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"/>
 
-            <Button
-                android:id="@+id/btnUpdate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="עדכן" />
+    <!-- כפתור צילום תמונה -->
+    <Button
+        android:id="@+id/btnCapture"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="צלם תמונה"
+        app:layout_constraintTop_toBottomOf="@id/btnInsert"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="12dp"/>
 
-            <Button
-                android:id="@+id/btnDelete"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="מחק" />
-        </LinearLayout>
+    <!-- כפתור שמירת תמונה ל-Firebase -->
+    <Button
+        android:id="@+id/btnSaveImage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="שמור תמונה"
+        app:layout_constraintTop_toBottomOf="@id/btnInsert"
+        app:layout_constraintStart_toEndOf="@id/btnCapture"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="8dp"/>
 
-        <!-- שורה שנייה של כפתורים (צילום ושמירת תמונה) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+    <!-- ImageView להצגת התמונה שצולמה -->
+    <ImageView
+        android:id="@+id/ivPhoto"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:background="#DDDDDD"
+        app:layout_constraintTop_toBottomOf="@id/btnCapture"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="12dp"
+        tools:src="@tools:sample/avatars" />
 
-            <Button
-                android:id="@+id/btnCapture"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="צלם תמונה" />
-
-            <Button
-                android:id="@+id/btnSaveImage"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="שמור תמונה" />
-        </LinearLayout>
-    </LinearLayout>
+    <!-- TextView להצגת הנתונים מהמסד -->
+    <TextView
+        android:id="@+id/tvcontent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="תוכן יוצג כאן..."
+        app:layout_constraintTop_toBottomOf="@id/ivPhoto"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp"
+        android:scrollbars="vertical" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
