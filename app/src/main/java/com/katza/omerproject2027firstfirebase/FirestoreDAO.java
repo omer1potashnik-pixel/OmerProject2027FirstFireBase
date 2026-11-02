@@ -36,7 +36,7 @@ public class FirestoreDAO {
         CollectionReference colRef = FirebaseFirestore.getInstance()
                 .collection(COLLECTION_NAME);
 
-        colRef.whereGreaterThan("fitnessScore", 45).get()
+        colRef.whereGreaterThan("fitnessScore", 70).get()
                 .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
                     @Override
                     public void onSuccess(QuerySnapshot queryDocumentSnapshots) {

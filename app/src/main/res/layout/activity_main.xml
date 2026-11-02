@@ -1,130 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal"
+    android:background="#1A1A1A"
     tools:context=".MainActivity">
 
-    <!-- תיבת טקסט לשם מלא -->
-    <EditText
-        android:id="@+id/fullname"
-        android:layout_width="0dp"
+    <!-- כותרת ראשית קרבית -->
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:hint="שם מלא"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:text="🎖️ פלוגת לוחמים - בוחן כושר קרבי 🎖️"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="20dp" />
 
-    <!-- תיבת טקסט לתעודת זהות -->
+    <!-- 1. שדות הקלט למעלה -->
     <EditText
         android:id="@+id/tz"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="תעודת זהות"
-        app:layout_constraintTop_toBottomOf="@id/fullname"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        android:hint="מספר אישי (תעודת זהות)"
+        android:inputType="text"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="10dp" />
 
-    <!-- תיבת טקסט לציון -->
+    <EditText
+        android:id="@+id/fullname"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="שם מלא של הלוחם"
+        android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="10dp" />
+
     <EditText
         android:id="@+id/grade"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="ציון"
+        android:hint="ציון כושר (0-100)"
         android:inputType="number"
-        app:layout_constraintTop_toBottomOf="@id/tz"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"/>
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="15dp" />
 
-    <!-- כפתורים לפעולות ה-Firestore -->
+    <!-- כפתורי פעולה רגילים בצבע אפור-שחור צבאי בולט -->
     <Button
         android:id="@+id/btnInsert"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="הכנס"
-        app:layout_constraintTop_toBottomOf="@id/grade"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="12dp"/>
-
-    <Button
-        android:id="@+id/btnSelect"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="הצג"
-        app:layout_constraintTop_toBottomOf="@id/grade"
-        app:layout_constraintStart_toEndOf="@id/btnInsert"
-        android:layout_marginTop="12dp"
-        android:layout_marginStart="8dp"/>
+        android:text="➕ הוסף / שמור לוחם"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
 
     <Button
         android:id="@+id/btnUpdate"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="עדכן"
-        app:layout_constraintTop_toBottomOf="@id/grade"
-        app:layout_constraintStart_toEndOf="@id/btnSelect"
-        android:layout_marginTop="12dp"
-        android:layout_marginStart="8dp"/>
+        android:text="🔄 עדכן ציון כושר"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
 
+    <!-- כפתור מחיקה בלבד בצבע אדום בולט -->
     <Button
         android:id="@+id/btnDelete"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="מחק"
-        app:layout_constraintTop_toBottomOf="@id/grade"
-        app:layout_constraintStart_toEndOf="@id/btnUpdate"
-        android:layout_marginTop="12dp"
-        android:layout_marginStart="8dp"/>
+        android:text="⚠️ מחק לוחם מהמערכת"
+        android:backgroundTint="#A93226"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp" />
 
-    <!-- כפתור צילום תמונה -->
-    <Button
-        android:id="@+id/btnCapture"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="צלם תמונה"
-        app:layout_constraintTop_toBottomOf="@id/btnInsert"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="12dp"/>
-
-    <!-- כפתור שמירת תמונה ל-Firebase -->
-    <Button
-        android:id="@+id/btnSaveImage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="שמור תמונה"
-        app:layout_constraintTop_toBottomOf="@id/btnInsert"
-        app:layout_constraintStart_toEndOf="@id/btnCapture"
-        android:layout_marginTop="12dp"
-        android:layout_marginStart="8dp"/>
-
-    <!-- ImageView להצגת התמונה שצולמה -->
+    <!-- 2. אזור התמונה והצילום (מעל כפתור ההצגה) -->
     <ImageView
         android:id="@+id/ivPhoto"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:background="#DDDDDD"
-        app:layout_constraintTop_toBottomOf="@id/btnCapture"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="12dp"
-        tools:src="@tools:sample/avatars" />
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@mipmap/ic_launcher"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="8dp"
+        android:background="#34495E" />
 
-    <!-- TextView להצגת הנתונים מהמסד -->
-    <TextView
-        android:id="@+id/tvcontent"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:text="תוכן יוצג כאן..."
-        app:layout_constraintTop_toBottomOf="@id/ivPhoto"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="12dp"
-        android:scrollbars="vertical" />
+    <Button
+        android:id="@+id/btnCapture"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📷 צלם תמונת פרופיל לוחם"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="15dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- 3. כפתור הצגת רשימת הלוחמים הכי למטה -->
+    <Button
+        android:id="@+id/btnSelect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📋 הצג רשימת לוחמים שעברו (עמוד שני)"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+</LinearLayout>

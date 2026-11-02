@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
         etName = findViewById(R.id.fullname);
         etGrade = findViewById(R.id.grade);
         btnInsert = findViewById(R.id.btnInsert);
-        btnSelect = findViewById(R.id.btnSelect); // מעבר לעמוד השני
+        btnSelect = findViewById(R.id.btnSelect);
         btnUpdate = findViewById(R.id.btnUpdate);
         btnDelete = findViewById(R.id.btnDelete);
         btnCapture = findViewById(R.id.btnCapture);
