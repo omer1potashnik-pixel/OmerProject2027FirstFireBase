@@ -116,4 +116,12 @@
         android:textColor="#FFFFFF"
         android:textStyle="bold" />
 
+    <!-- בתוך ה-Layout של המסך הראשי -->
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="התנתקות" />
+
+
 </LinearLayout>

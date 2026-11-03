@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.OmerProject2027FirstFireBase">
         <activity
-            android:name=".MainActivity"
+            android:name=".AuthActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,6 +23,14 @@
         </activity>
         <activity
             android:name=".DisplayActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CompleteRegistrationActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
