@@ -1,24 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
-    <EditText android:id="@+id/etFirstName"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="#1A1A1A"
+    tools:context=".CompleteRegistrationActivity">
+
+    <!-- כותרת ראשית קרבית -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📋 השלמת פרטי משתמש 📋"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="32dp" />
+
+    <!-- שדות הקלט -->
+    <EditText
+        android:id="@+id/etFirstName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="שם פרטי" />
-    <EditText android:id="@+id/etLastName"
+        android:hint="שם פרטי"
+        android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etLastName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="שם משפחה" />
-    <EditText android:id="@+id/etBirthDate"
+        android:hint="שם משפחה"
+        android:inputType="textPersonName"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etBirthDate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="תאריך לידה"
         android:focusable="false"
-        android:clickable="true" />
-    <Button android:id="@+id/btnSave"
+        android:clickable="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="32dp" />
+
+    <!-- כפתור שמירה -->
+    <Button
+        android:id="@+id/btnSave"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="שמירת פרטים והמשך" />
+        android:text="💾 שמירת פרטים והמשך"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
 </LinearLayout>

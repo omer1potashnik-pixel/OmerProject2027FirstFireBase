@@ -1,26 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:gravity="center_horizontal"
     android:padding="24dp"
-    android:id="@+id/main">
+    android:background="#1A1A1A"
+    tools:context=".AuthActivity">
 
-    <EditText android:id="@+id/etEmail"
+    <!-- כותרת ראשית קרבית -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🎖️ התחברות למערכת 🎖️"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="32dp" />
+
+    <!-- שדות הקלט -->
+    <EditText
+        android:id="@+id/etEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="אימייל"
-        android:inputType="textEmailAddress" />
-    <EditText android:id="@+id/etPassword"
+        android:inputType="textEmailAddress"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="סיסמה"
-        android:inputType="textPassword" />
-    <Button android:id="@+id/btnLogin"
+        android:inputType="textPassword"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#B0B0B0"
+        android:backgroundTint="#FFFFFF"
+        android:layout_marginBottom="24dp" />
+
+    <!-- כפתורים בעיצוב צבאי/כהה -->
+    <Button
+        android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="כניסה" />
-    <Button android:id="@+id/btnRegister"
+        android:text="🛡️ כניסה"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnRegister"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="הרשמה" />
+        android:text="➕ הרשמה למערכת"
+        android:backgroundTint="#2C3E50"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
 </LinearLayout>
