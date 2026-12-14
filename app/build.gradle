@@ -3,8 +3,20 @@ plugins {
     alias(libs.plugins.google.gms.google.services)
 }
 
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream {
+        localProperties.load(it)
+    }
+}
+
+def placesApiKey = localProperties.getProperty("PLACES_API_KEY", "")
+
 android {
     namespace 'com.katza.omerproject2027firstfirebase'
+
     compileSdk {
         version = release(37)
     }
@@ -17,6 +29,12 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "PLACES_API_KEY", "\"${placesApiKey}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
@@ -41,10 +59,8 @@ dependencies {
     implementation libs.firebase.firestore
     implementation libs.material
 
-    // OkHttp - שליחת בקשות API
+    // API
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
-
-    // Gson - המרת JSON לאובייקטים
     implementation("com.google.code.gson:gson:2.10.1")
 
     testImplementation libs.junit

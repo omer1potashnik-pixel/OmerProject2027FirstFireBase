@@ -13,10 +13,28 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="מקומות אימון"
+        android:textColor="#FFFFFF"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#FFFFFF"
         android:gravity="center" />
+
+    <EditText
+        android:id="@+id/etCity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:hint="הכנס שם עיר"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#AAAAAA"
+        android:inputType="text"
+        android:gravity="right" />
+
+    <Spinner
+        android:id="@+id/spPlaceType"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="16dp"
+        android:background="#EEEEEE" />
 
     <Button
         android:id="@+id/btnSearchPlaces"
@@ -39,9 +57,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="לחץ על הכפתור לחיפוש מקומות אימון"
-        android:textColor="#FFFFFF"
+        android:text="בחר עיר וסוג מקום"
         android:textSize="16sp"
+        android:textColor="#FFFFFF"
         android:gravity="center" />
 
     <ScrollView
@@ -49,32 +67,31 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/tvResults"
+        <LinearLayout
+            android:id="@+id/containerPlaces"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            android:orientation="vertical"
+            android:padding="16dp" />
 
     </ScrollView>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="8dp"
         android:gravity="center"
-        android:text="Data © OpenStreetMap contributors"
-        android:textColor="#CCCCCC"
-        android:textSize="12sp" />
+        android:padding="8dp"
+        android:text="Google Maps"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
 
     <Button
         android:id="@+id/btnBack"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:backgroundTint="#2C3E50"
         android:text="חזרה"
+        android:backgroundTint="#2C3E50"
         android:textColor="#FFFFFF" />
 
 </LinearLayout>

@@ -4,9 +4,9 @@ import java.util.ArrayList;
 
 public class PlacesResponse {
 
-    private ArrayList<TrainingPlace> elements;
+    private ArrayList<TrainingPlace> places;
 
-    public ArrayList<TrainingPlace> getElements() {
-        return elements;
+    public ArrayList<TrainingPlace> getPlaces() {
+        return places;
     }
 }

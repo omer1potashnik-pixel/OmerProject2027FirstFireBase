@@ -2,38 +2,24 @@ package com.katza.omerproject2027firstfirebase;
 
 public class TrainingPlace {
 
-    private long id;
-    private String type;
-    private Double lat;
-    private Double lon;
-    private PlaceCenter center;
-    private PlaceTags tags;
+    private String id;
+    private PlaceDisplayName displayName;
+    private String formattedAddress;
+    private PlaceLocation location;
 
-    public long getId() {
+    public String getId() {
         return id;
     }
 
-    public String getType() {
-        return type;
+    public PlaceDisplayName getDisplayName() {
+        return displayName;
     }
 
-    public Double getLat() {
-        if (center != null) {
-            return center.getLat();
-        }
-
-        return lat;
+    public String getFormattedAddress() {
+        return formattedAddress;
     }
 
-    public Double getLon() {
-        if (center != null) {
-            return center.getLon();
-        }
-
-        return lon;
-    }
-
-    public PlaceTags getTags() {
-        return tags;
+    public PlaceLocation getLocation() {
+        return location;
     }
 }

@@ -1,10 +1,17 @@
 package com.katza.omerproject2027firstfirebase;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.graphics.Color;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,26 +22,31 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.gson.Gson;
 
+import org.json.JSONObject;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.Call;
 import okhttp3.Callback;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import okhttp3.RequestBody;
 import okhttp3.Response;
-import okhttp3.HttpUrl;
 
 public class MapActivity extends AppCompatActivity {
 
     private static final String TAG = "PlacesAPI";
 
+    private EditText etCity;
+    private Spinner spPlaceType;
     private Button btnSearchPlaces;
     private Button btnBack;
-    private TextView tvResults;
     private TextView tvStatus;
     private ProgressBar progressBar;
+    private LinearLayout containerPlaces;
 
     private final OkHttpClient client =
             new OkHttpClient.Builder()
@@ -56,11 +68,32 @@ public class MapActivity extends AppCompatActivity {
             return insets;
         });
 
+        etCity = findViewById(R.id.etCity);
+        spPlaceType = findViewById(R.id.spPlaceType);
         btnSearchPlaces = findViewById(R.id.btnSearchPlaces);
         btnBack = findViewById(R.id.btnBack);
-        tvResults = findViewById(R.id.tvResults);
         tvStatus = findViewById(R.id.tvStatus);
         progressBar = findViewById(R.id.progressBar);
+        containerPlaces = findViewById(R.id.containerPlaces);
+
+        String[] placeTypes = {
+                "חדרי כושר",
+                "גני כושר ציבוריים",
+                "מסלולי ריצה",
+                "פארקים",
+                "דיונות"
+        };
+
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<String>(
+                        this,
+                        android.R.layout.simple_spinner_item,
+                        placeTypes);
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+
+        spPlaceType.setAdapter(adapter);
 
         btnSearchPlaces.setOnClickListener(
                 new View.OnClickListener() {
@@ -81,171 +114,298 @@ public class MapActivity extends AppCompatActivity {
 
     private void fetchTrainingPlaces() {
 
+        String city = etCity.getText().toString().trim();
+
+        if (city.isEmpty()) {
+            etCity.setError("יש להזין שם עיר");
+            return;
+        }
+
+        if (BuildConfig.PLACES_API_KEY.isEmpty()) {
+            showError("לא הוגדר מפתח API");
+            return;
+        }
+
+        String placeType =
+                spPlaceType.getSelectedItem().toString();
+
+        String searchQuery =
+                placeType + " ב" + city + ", ישראל";
+
         btnSearchPlaces.setEnabled(false);
         progressBar.setVisibility(View.VISIBLE);
         tvStatus.setText("מחפש מקומות אימון...");
-        tvResults.setText("");
+        containerPlaces.removeAllViews();
 
-        String query =
-                "[out:json][timeout:25];" +
-                        "(" +
-                        "nwr[\"leisure\"=\"fitness_centre\"]" +
-                        "(around:5000,32.175,34.907);" +
-                        "nwr[\"leisure\"=\"fitness_station\"]" +
-                        "(around:5000,32.175,34.907);" +
-                        ");" +
-                        "out center;";
+        try {
 
-        HttpUrl url = new HttpUrl.Builder()
-                .scheme("https")
-                .host("overpass.private.coffee")
-                .addPathSegment("api")
-                .addPathSegment("interpreter")
-                .addQueryParameter("data", query)
-                .build();
+            JSONObject jsonObject = new JSONObject();
 
-        Request request = new Request.Builder()
-                .url(url)
-                .get()
-                .build();
+            jsonObject.put("textQuery", searchQuery);
+            jsonObject.put("languageCode", "he");
+            jsonObject.put("regionCode", "IL");
 
-        currentCall = client.newCall(request);
+            RequestBody body = RequestBody.create(
+                    jsonObject.toString(),
+                    MediaType.parse("application/json; charset=utf-8")
+            );
 
-        currentCall.enqueue(new Callback() {
+            Request request = new Request.Builder()
+                    .url("https://places.googleapis.com/v1/places:searchText")
+                    .addHeader("X-Goog-Api-Key",
+                            BuildConfig.PLACES_API_KEY)
+                    .addHeader("X-Goog-FieldMask",
+                            "places.id,places.displayName," +
+                                    "places.formattedAddress,places.location")
+                    .post(body)
+                    .build();
 
-            @Override
-            public void onFailure(Call call, IOException e) {
+            currentCall = client.newCall(request);
 
-                if (call.isCanceled()) {
-                    return;
+            currentCall.enqueue(new Callback() {
+
+                @Override
+                public void onFailure(Call call, IOException e) {
+
+                    if (call.isCanceled()) {
+                        return;
+                    }
+
+                    Log.e(TAG, "Network error", e);
+
+                    showError("שגיאת תקשורת עם השרת");
                 }
 
-                Log.e(TAG, "Network error", e);
+                @Override
+                public void onResponse(Call call, Response response) {
 
-                showError("שגיאת תקשורת עם השרת");
-            }
+                    try (Response res = response) {
 
-            @Override
-            public void onResponse(Call call, Response response) {
-
-                try (Response res = response) {
-
-                    if (res.isSuccessful() && res.body() != null) {
+                        if (res.body() == null) {
+                            showError("לא התקבלה תשובה");
+                            return;
+                        }
 
                         String jsonResponse = res.body().string();
 
                         Log.d(TAG, "JSON Response: " + jsonResponse);
 
+                        if (!res.isSuccessful()) {
+
+                            showError("שגיאה מהשרת: " + res.code());
+                            return;
+                        }
+
                         Gson gson = new Gson();
 
                         PlacesResponse placesResponse =
-                                gson.fromJson(jsonResponse,
+                                gson.fromJson(
+                                        jsonResponse,
                                         PlacesResponse.class);
 
-                        if (placesResponse != null &&
-                                placesResponse.getElements() != null) {
+                        if (placesResponse == null) {
 
-                            ArrayList<TrainingPlace> places =
-                                    placesResponse.getElements();
-
-                            runOnUiThread(new Runnable() {
-                                @Override
-                                public void run() {
-
-                                    if (isFinishing() || isDestroyed()) {
-                                        return;
-                                    }
-
-                                    displayPlaces(places);
-
-                                    progressBar.setVisibility(View.GONE);
-                                    btnSearchPlaces.setEnabled(true);
-                                }
-                            });
-
-                        } else {
                             showError("לא התקבל מידע תקין");
+                            return;
                         }
 
-                    } else {
-                        showError("שגיאה מהשרת: " + res.code());
+                        ArrayList<TrainingPlace> places;
+
+                        if (placesResponse.getPlaces() == null) {
+
+                            places = new ArrayList<>();
+
+                        } else {
+
+                            places = placesResponse.getPlaces();
+                        }
+
+                        runOnUiThread(new Runnable() {
+
+                            @Override
+                            public void run() {
+
+                                if (isFinishing() || isDestroyed()) {
+                                    return;
+                                }
+
+                                displayPlaces(places);
+
+                                progressBar.setVisibility(View.GONE);
+
+                                btnSearchPlaces.setEnabled(true);
+                            }
+                        });
+
+                    } catch (Exception e) {
+
+                        Log.e(TAG, "Response error", e);
+
+                        showError("שגיאה בקריאת הנתונים");
                     }
-
-                } catch (Exception e) {
-
-                    Log.e(TAG, "Response error", e);
-
-                    showError("שגיאה בקריאת הנתונים");
                 }
-            }
-        });
+            });
+
+        } catch (Exception e) {
+
+            Log.e(TAG, "Request error", e);
+
+            showError("שגיאה ביצירת הבקשה");
+        }
     }
 
     private void displayPlaces(ArrayList<TrainingPlace> places) {
+
+        containerPlaces.removeAllViews();
 
         tvStatus.setText(
                 "נמצאו " + places.size() + " מקומות אימון");
 
         if (places.isEmpty()) {
-            tvResults.setText("לא נמצאו מקומות באזור");
+
+            tvStatus.setText("לא נמצאו מקומות מתאימים");
             return;
         }
-
-        StringBuilder results = new StringBuilder();
 
         for (int i = 0; i < places.size(); i++) {
 
             TrainingPlace place = places.get(i);
 
+            LinearLayout placeLayout = new LinearLayout(this);
+
+            placeLayout.setOrientation(LinearLayout.VERTICAL);
+            placeLayout.setPadding(20, 20, 20, 20);
+            placeLayout.setBackgroundColor(
+                    Color.parseColor("#2C3E50"));
+
+            LinearLayout.LayoutParams params =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT);
+
+            params.setMargins(0, 0, 0, 20);
+
+            placeLayout.setLayoutParams(params);
+
             String name = "מקום ללא שם";
-            String type = "לא ידוע";
 
-            if (place.getTags() != null) {
+            if (place.getDisplayName() != null &&
+                    place.getDisplayName().getText() != null) {
 
-                if (place.getTags().getName() != null) {
-                    name = place.getTags().getName();
-                }
-
-                String leisure = place.getTags().getLeisure();
-
-                if ("fitness_centre".equals(leisure)) {
-                    type = "חדר כושר";
-                } else if ("fitness_station".equals(leisure)) {
-                    type = "מתקן כושר ציבורי";
-                }
+                name = place.getDisplayName().getText();
             }
 
-            results.append(i + 1)
-                    .append(". ")
-                    .append(name)
-                    .append("\n");
+            TextView tvName = new TextView(this);
 
-            results.append("סוג: ")
-                    .append(type)
-                    .append("\n");
+            tvName.setText((i + 1) + ". " + name);
+            tvName.setTextColor(Color.WHITE);
+            tvName.setTextSize(20);
+            tvName.setTypeface(
+                    null,
+                    android.graphics.Typeface.BOLD);
 
-            if (place.getLat() != null &&
-                    place.getLon() != null) {
+            placeLayout.addView(tvName);
 
-                results.append("קו רוחב: ")
-                        .append(place.getLat())
-                        .append("\n");
+            TextView tvAddress = new TextView(this);
 
-                results.append("קו אורך: ")
-                        .append(place.getLon())
-                        .append("\n");
+            if (place.getFormattedAddress() != null) {
+
+                tvAddress.setText(
+                        place.getFormattedAddress());
+
+            } else {
+
+                tvAddress.setText("כתובת לא זמינה");
             }
 
-            results.append("\n");
-            results.append("-------------------------\n\n");
+            tvAddress.setTextColor(Color.WHITE);
+            tvAddress.setTextSize(16);
+
+            placeLayout.addView(tvAddress);
+
+            if (place.getLocation() != null) {
+
+                double latitude =
+                        place.getLocation().getLatitude();
+
+                double longitude =
+                        place.getLocation().getLongitude();
+
+                TextView tvLocation = new TextView(this);
+
+                tvLocation.setText(
+                        "קו רוחב: " + latitude +
+                                "\nקו אורך: " + longitude);
+
+                tvLocation.setTextColor(Color.LTGRAY);
+                tvLocation.setTextSize(14);
+
+                placeLayout.addView(tvLocation);
+
+                Button btnOpenMap = new Button(this);
+
+                btnOpenMap.setText("פתיחה ב-Google Maps");
+
+                btnOpenMap.setOnClickListener(
+                        new View.OnClickListener() {
+
+                            @Override
+                            public void onClick(View v) {
+
+                                openInGoogleMaps(place);
+                            }
+                        });
+
+                placeLayout.addView(btnOpenMap);
+            }
+
+            containerPlaces.addView(placeLayout);
+        }
+    }
+
+    private void openInGoogleMaps(TrainingPlace place) {
+
+        if (place.getLocation() == null) {
+            return;
         }
 
-        tvResults.setText(results.toString());
+        double latitude =
+                place.getLocation().getLatitude();
+
+        double longitude =
+                place.getLocation().getLongitude();
+
+        Uri.Builder uriBuilder = Uri.parse(
+                        "https://www.google.com/maps/search/")
+                .buildUpon()
+                .appendQueryParameter("api", "1")
+                .appendQueryParameter("query",
+                        latitude + "," + longitude);
+
+        if (place.getId() != null) {
+
+            uriBuilder.appendQueryParameter(
+                    "query_place_id", place.getId());
+        }
+
+        Intent intent = new Intent(
+                Intent.ACTION_VIEW,
+                uriBuilder.build());
+
+        try {
+
+            startActivity(intent);
+
+        } catch (Exception e) {
+
+            showError("לא ניתן לפתוח את המפה");
+        }
     }
 
     private void showError(String message) {
 
         runOnUiThread(new Runnable() {
+
             @Override
             public void run() {
 
@@ -254,7 +414,9 @@ public class MapActivity extends AppCompatActivity {
                 }
 
                 tvStatus.setText(message);
+
                 progressBar.setVisibility(View.GONE);
+
                 btnSearchPlaces.setEnabled(true);
             }
         });
